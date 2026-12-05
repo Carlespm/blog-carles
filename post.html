@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lectura · Bitácora Técnica</title>
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Librería ligera para convertir Markdown a HTML -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <header class="site-header">
+    <div class="container">
+        <nav class="nav">
+        <a href="index.html">&larr; Volver al inicio</a>
+        </nav>
+    </div>
+    </header>
+
+    <main class="container">
+    <article id="post-content" class="card markdown-body">
+        <p>Cargando artículo...</p>
+    </article>
+    </main>
+
+    <footer class="site-footer">
+    <div class="container">
+        <p>
+        Bitácora técnica personal · Desarrollo, Automatización e Industria.
+        </p>
+    </div>
+    </footer>
+
+    <script>
+      // Obtener la ruta del archivo desde la URL (?file=...)
+    const params = new URLSearchParams(window.location.search);
+    const filePath = params.get("file");
+    const contentContainer = document.getElementById("post-content");
+
+    if (filePath) {
+        fetch(filePath)
+        .then((response) => {
+            if (!response.ok) throw new Error("No se encontró el artículo.");
+            return response.text();
+        })
+        .then((markdown) => {
+            // Eliminar el bloque YAML superior (--- ... ---) si existe
+            const cleanMarkdown = markdown.replace(/^---[\s\S]*?---\n*/, "");
+            // Convertir Markdown a HTML e insertarlo
+            contentContainer.innerHTML = marked.parse(cleanMarkdown);
+        })
+        .catch((error) => {
+            contentContainer.innerHTML = `<p>Error al cargar la entrada: ${error.message}</p>`;
+        });
+    } else {
+        contentContainer.innerHTML =
+        "<p>No se ha especificado ningún artículo.</p>";
+    }
+    </script>
+</body>
+</html>

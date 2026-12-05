@@ -3,24 +3,92 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lectura · Bitácora Técnica</title>
+    <title>Bitácora Técnica | Programación, SCADA, ESP32 y PITLOG</title>
     <link rel="stylesheet" href="styles.css" />
-    <!-- Librería ligera para convertir Markdown a HTML -->
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   </head>
   <body>
     <header class="site-header">
       <div class="container">
+        <p class="eyebrow">Bitácora Personal · Notas Técnicas</p>
+        <h1>Bitácora de Desarrollo, Automatización e Industria</h1>
+        <p class="subtitle">
+          Mi progreso en programación general, sistemas embebidos con ESP32,
+          aprendizaje en automatizaciones y SCADA, y experiencia en PITLOG.
+        </p>
         <nav class="nav">
-          <a href="index.html">&larr; Volver al inicio</a>
+          <a href="#programacion">Programación</a>
+          <a href="#esp32">Electrónica y ESP32</a>
+          <a href="#scada">Automatización y SCADA</a>
+          <a href="#pitlog">Experiencia en PITLOG</a>
         </nav>
       </div>
     </header>
 
     <main class="container">
-      <article id="post-content" class="card markdown-body">
-        <p>Cargando artículo...</p>
-      </article>
+      <section id="programacion" class="block">
+        <h2>Progreso en programación</h2>
+        <p>
+          Apuntes de código, lógica, desarrollo web, herramientas y resolución
+          de problemas diarios.
+        </p>
+        <a href="post.html?file=posts/programacion/primera-nota-programacion.md" class="card-link">
+          <article class="card">
+            <h3>Primera nota de programación &rarr;</h3>
+            <p>
+              Registrando bases, estructura de proyectos y flujo de trabajo en la
+              nube.
+            </p>
+          </article>
+        </a>
+      </section>
+
+      <section id="esp32" class="block">
+        <h2>Electrónica y Sistemas Embebidos (ESP32)</h2>
+        <p>
+          Prototipado hardware, lectura de sensores, adaptación de niveles
+          lógicos y control de actuadores con microcontroladores.
+        </p>
+        <a href="post.html?file=posts/electronica-esp32/01-radar-ultrasonico-esp32.md" class="card-link">
+          <article class="card">
+            <h3>#01 Radar ultrasónico y sensor de proximidad (HC-SR04) &rarr;</h3>
+            <p>
+              Medición de distancia en tiempo real con divisor de tensión (5V a
+              3.3V) y alertas proporcionales mediante LED y buzzer activo.
+            </p>
+          </article>
+        </a>
+      </section>
+
+      <section id="scada" class="block">
+        <h2>Automatización y SCADA</h2>
+        <p>
+          Camino de aprendizaje en control industrial, autómatas, supervisión y
+          conexión OT/IT.
+        </p>
+        <a href="post.html?file=posts/automatizacion-scada/primera-nota-scada.md" class="card-link">
+          <article class="card">
+            <h3>Primeros pasos hacia SCADA y automatización &rarr;</h3>
+            <p>
+              Conceptos clave de supervisión, adquisición de datos y procesos
+              industriales.
+            </p>
+          </article>
+        </a>
+      </section>
+
+      <section id="pitlog" class="block">
+        <h2>Experiencia en PITLOG</h2>
+        <p>
+          Aprendizajes prácticos, dinámica del entorno industrial y retos del
+          día a día en PITLOG.
+        </p>
+        <a href="post.html?file=posts/experiencia-pitlog/notas-pitlog.md" class="card-link">
+          <article class="card">
+            <h3>Notas desde PITLOG &rarr;</h3>
+            <p>Reflexiones y vivencias reales trabajando en el sector.</p>
+          </article>
+        </a>
+      </section>
     </main>
 
     <footer class="site-footer">
@@ -28,31 +96,5 @@
         <p>Bitácora técnica personal · Desarrollo, Automatización e Industria.</p>
       </div>
     </footer>
-
-    <script>
-      // Obtener la ruta del archivo desde la URL (?file=...)
-      const params = new URLSearchParams(window.location.search);
-      const filePath = params.get("file");
-      const contentContainer = document.getElementById("post-content");
-
-      if (filePath) {
-        fetch(filePath)
-          .then((response) => {
-            if (!response.ok) throw new Error("No se encontró el artículo.");
-            return response.text();
-          })
-          .then((markdown) => {
-            // Eliminar el bloque YAML superior (--- ... ---) si existe
-            const cleanMarkdown = markdown.replace(/^---[\s\S]*?---\n*/, "");
-            // Convertir Markdown a HTML e insertarlo
-            contentContainer.innerHTML = marked.parse(cleanMarkdown);
-          })
-          .catch((error) => {
-            contentContainer.innerHTML = `<p>Error al cargar la entrada: ${error.message}</p>`;
-          });
-      } else {
-        contentContainer.innerHTML = "<p>No se ha especificado ningún artículo.</p>";
-      }
-    </script>
   </body>
 </html>
